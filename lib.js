@@ -1,7 +1,11 @@
 import Database from "better-sqlite3";
 import crypto from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
 
-export const db = new Database(process.env.DB_PATH || "nudge.db");
+const dbPath = process.env.DB_PATH || "nudge.db";
+fs.mkdirSync(path.dirname(dbPath), { recursive: true });
+export const db = new Database(dbPath);
 db.pragma("journal_mode = WAL");
 db.exec(`
 CREATE TABLE IF NOT EXISTS accounts (
